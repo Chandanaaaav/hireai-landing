@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Rooman Brand Kit — Centralised Design Tokens for HireAI
+   Source: Rooman_Brand_Kit (rooman_colours.csv & Rooman_Brand_Kit_Guide.pdf)
+   ========================================================================== */
+
+:root {
+  /* Primary Brand Colours */
+  --brand-navy: #272B69;
+  --brand-orange: #F49426;
+  --brand-orange-hover: #E08218;
+  --brand-shield-red: #CF3E2A;
+  --brand-shield-green: #2E7E40;
+  --brand-ink: #1A1C1E;
+  --brand-ink-elevated: #25282B;
+
+  /* Neutrals */
+  --brand-page: #FAFAFA;
+  --brand-hero-grey: #EFEFEF;
+  --brand-cream: #FBF8E9;
+  --brand-warm-cream: #FFFCF5;
+  --brand-card-light: #F4F6FA;
+  --brand-body: #444748;
+  --brand-muted: #8A8B8C;
+  --brand-border: #E4E4E4;
+
+  /* Card & Accent Colours */
+  --brand-card-yellow: #F9D460;
+  --brand-card-green: #7DCA86;
+  --brand-card-salmon: #EB9288;
+  --brand-accent-yellow: #E8C95D;
+  --brand-accent-green: #4CAF5A;
+  --brand-accent-red: #E04A35;
+
+  /* Capability Pill Palette */
+  --pill-red: #E85338;
+  --pill-orange: #F79E33;
+  --pill-blue: #508CCC;
+  --pill-green: #4EBF5B;
+  --pill-green-dark: #2D7A3E;
+  --pill-periwinkle: #6D73C2;
+  --pill-navy: #272B69;
+
+  /* Shape & Radii */
+  --radius-card: 30px;
+  --radius-media: 24px;
+  --radius-panel: 40px;
+  --radius-pill: 9999px;
+
+  /* Typography */
+  --font-mona: "Mona Sans", Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-shadow: 0 8px 30px rgba(26, 28, 30, 0.08);
+  --card-shadow: 0 2px 12px rgba(26, 28, 30, 0.04);
+}

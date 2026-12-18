@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../styles/tokens.css";
+
+/* Local Mona Sans Variable WOFF2 Fonts (from Rooman Brand Kit) */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/mona-sans-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/mona-sans-latin-ext.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02D8-02DD, U+02DF, U+0300-0304, U+0306-0308, U+030A-030C, U+031B, U+0323-0324, U+0326-0327, U+032E, U+0331, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/mona-sans-italic-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/mona-sans-italic-latin-ext.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02D8-02DD, U+02DF, U+0300-0304, U+0306-0308, U+030A-030C, U+031B, U+0323-0324, U+0326-0327, U+032E, U+0331, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme inline {
+  --font-sans: var(--font-mona);
+  --color-navy: var(--brand-navy);
+  --color-orange: var(--brand-orange);
+  --color-ink: var(--brand-ink);
+  --color-page: var(--brand-page);
+  --color-hero-grey: var(--brand-hero-grey);
+  --color-cream: var(--brand-cream);
+  --color-warm-cream: var(--brand-warm-cream);
+  --color-card-light: var(--brand-card-light);
+  --color-body: var(--brand-body);
+  --color-muted: var(--brand-muted);
+  --color-border: var(--brand-border);
+  --color-card-yellow: var(--brand-card-yellow);
+  --color-card-green: var(--brand-card-green);
+  --color-card-salmon: var(--brand-card-salmon);
+
+  /* shadcn/ui token names, mapped onto the Rooman palette (used by components/ui) */
+  --color-foreground: var(--brand-ink);
+  --color-muted-foreground: var(--brand-body);
+  --color-ring: var(--brand-navy);
+
+  --animate-accordion-open: accordion-open 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-accordion-close: accordion-close 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes accordion-open {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-close {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-mona);
+  background-color: var(--brand-page);
+  color: var(--brand-ink);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--brand-page);
+  color: var(--brand-body);
+  font-family: var(--font-mona);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Display Typography — Mona Sans 800, Uppercase, Width axis 89 */
+.font-display {
+  font-family: var(--font-mona);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 89;
+  font-stretch: 89%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Quiet display style for secondary/footer statements */
+.font-display-light {
+  font-family: var(--font-mona);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 92;
+  font-stretch: 92%;
+}
+
+/* Eyebrow label style */
+.eyebrow {
+  font-family: var(--font-mona);
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-orange);
+}
+
+/* Ensure anchor scrolling leaves space beneath sticky floating navbar */
+section[id],
+div[id] {
+  scroll-margin-top: 6.5rem;
+}
+
+/* Accessible focus ring across light and dark panels */
+:focus-visible {
+  outline: 2px solid var(--brand-navy);
+  outline-offset: 3px;
+}
+
+.dark-panel :focus-visible {
+  outline-color: var(--brand-orange);
+}
+
+/* Marquee animation for optional verified customer strip */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+/* Entrance used by server-rendered page headers */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-rise {
+    animation: none;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
